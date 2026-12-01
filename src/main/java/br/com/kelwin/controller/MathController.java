@@ -17,6 +17,15 @@ public class MathController {
         return converted(numberOne) + converted(numberTwo);
     }
 
+    @RequestMapping("/math/{numberOne}/{numberTwo}")
+    public Double sub(
+            @PathVariable("numberOne") String numberOne,
+            @PathVariable("numberTwo") String numberTwo
+    ){
+        if(!isNumber(numberOne) || !isNumber(numberTwo)) throw new UnsupportedOperationException("Please set a numeric value!");
+        return converted(numberOne) - converted(numberTwo);
+    }
+
     private Double converted(String strNumber) throws IllegalArgumentException{
         if(strNumber == null || strNumber.isEmpty()) throw new UnsupportedOperationException("Please set a numeric value!");
         String number = strNumber.replace(",", ".");
