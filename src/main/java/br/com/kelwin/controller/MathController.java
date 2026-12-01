@@ -17,13 +17,29 @@ public class MathController {
         return converted(numberOne) + converted(numberTwo);
     }
 
-    @RequestMapping("/math/{numberOne}/{numberTwo}")
+    @RequestMapping("/sub/{numberOne}/{numberTwo}")
     public Double sub(
             @PathVariable("numberOne") String numberOne,
             @PathVariable("numberTwo") String numberTwo
     ){
         if(!isNumber(numberOne) || !isNumber(numberTwo)) throw new UnsupportedOperationException("Please set a numeric value!");
         return converted(numberOne) - converted(numberTwo);
+    }
+
+    @RequestMapping("/div/{numberOne}/{numberTwo}")
+    public Double div(
+            @PathVariable("numberOne") String numberOne,
+            @PathVariable("numberTwo") String numberTwo
+    ){
+        if(!isNumber(numberOne) || !isNumber(numberTwo)) throw new UnsupportedOperationException("Please set a numeric value!");
+        if(converted(numberOne) == 0 || converted(numberTwo) == 0) throw new IllegalArgumentException();
+        if(numberOne.equals(numberTwo)){
+            return 1.0;
+        } else if(converted(numberOne) >= converted(numberTwo)){
+            return converted(numberOne) / converted(numberTwo);
+        } else {
+            return converted(numberTwo) / converted(numberOne);
+        }
     }
 
     private Double converted(String strNumber) throws IllegalArgumentException{
