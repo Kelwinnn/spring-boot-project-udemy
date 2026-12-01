@@ -51,6 +51,15 @@ public class MathController {
         return converted(numberOne) * converted(numberTwo);
     }
 
+    @RequestMapping("/average/{numberOne}/{numberTwo}")
+    public Double average(
+            @PathVariable("numberOne") String numberOne,
+            @PathVariable("numberTwo") String numberTwo
+    ){
+        if(!isNumber(numberOne) || !isNumber(numberTwo)) throw new UnsupportedOperationException("Please set a numeric value!");
+        return (converted(numberOne) + converted(numberTwo)) / 2;
+    }
+
     private Double converted(String strNumber) throws IllegalArgumentException{
         if(strNumber == null || strNumber.isEmpty()) throw new UnsupportedOperationException("Please set a numeric value!");
         String number = strNumber.replace(",", ".");
