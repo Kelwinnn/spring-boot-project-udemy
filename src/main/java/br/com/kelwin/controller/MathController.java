@@ -32,13 +32,15 @@ public class MathController {
             @PathVariable("numberTwo") String numberTwo
     ){
         if(!isNumber(numberOne) || !isNumber(numberTwo)) throw new UnsupportedOperationException("Please set a numeric value!");
-        if(converted(numberOne) == 0 || converted(numberTwo) == 0) throw new IllegalArgumentException();
-        if(numberOne.equals(numberTwo)){
+        double x = converted(numberOne);
+        double y = converted(numberTwo);
+        if(x == 0 || y == 0) throw new IllegalArgumentException();
+        if(x == y){
             return 1.0;
-        } else if(converted(numberOne) >= converted(numberTwo)){
-            return converted(numberOne) / converted(numberTwo);
+        } else if(x >= y){
+            return x / y;
         } else {
-            return converted(numberTwo) / converted(numberOne);
+            return y / x;
         }
     }
 
