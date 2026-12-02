@@ -60,6 +60,19 @@ public class MathController {
         return (converted(numberOne) + converted(numberTwo)) / 2;
     }
 
+    @RequestMapping("/sqrt/{numberOne}/{numberTwo}")
+    public Double sqrt(
+            @PathVariable("numberOne") String numberOne,
+            @PathVariable("numberTwo") String numberTwo
+    ){
+        if(!isNumber(numberOne) || !isNumber(numberTwo)) throw new UnsupportedOperationException("Please set a numeric value!");
+        double x = converted(numberOne);
+        for (int i = 1; i < converted(numberTwo); i++) {
+            x *= converted(numberOne);
+        }
+        return x;
+    }
+
     private Double converted(String strNumber) throws IllegalArgumentException{
         if(strNumber == null || strNumber.isEmpty()) throw new UnsupportedOperationException("Please set a numeric value!");
         String number = strNumber.replace(",", ".");
