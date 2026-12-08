@@ -41,4 +41,21 @@ public class PersonController {
         return service.create(person);
     }
 
+    @RequestMapping(
+            method = RequestMethod.PUT,
+            consumes = MediaType.APPLICATION_JSON_VALUE,
+            produces = MediaType.APPLICATION_JSON_VALUE
+    )
+    public Person update(@RequestBody Person person){
+        return service.update(person);
+    }
+
+    @RequestMapping(
+            value = ("/{id}"),
+            method = RequestMethod.DELETE
+    )
+    public void delete(@PathVariable String id){
+        service.delete(id);
+    }
+
 }
