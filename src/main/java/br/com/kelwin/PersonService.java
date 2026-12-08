@@ -28,6 +28,7 @@ public class PersonService {
     }
 
     public List<Person> findAll(){
+        logger.info("Finding one Person!");
         List<Person> persons = new ArrayList<>();
         for (int i = 0; i < 8; i++) {
             Person person = mockPerson(i);
@@ -43,6 +44,11 @@ public class PersonService {
         person.setLastName("LastName" + i);
         person.setAddress("Suzano / São Paulo / Brasil");
         person.setGender("Male");
+        return person;
+    }
+
+    public Person create(Person person) {
+        logger.info("Creating one Person!");
         return person;
     }
 }
