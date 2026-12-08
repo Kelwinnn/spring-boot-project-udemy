@@ -1,0 +1,26 @@
+package br.com.kelwin;
+
+import br.com.kelwin.model.Person;
+import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PathVariable;
+
+import java.util.concurrent.atomic.AtomicLong;
+import java.util.logging.Logger;
+
+@Service
+public class PersonService {
+
+    private final AtomicLong counter = new AtomicLong();
+    private Logger logger = Logger.getLogger(PersonService.class.getName());
+
+    public Person findById(String id){
+        logger.info("Finding one Person!");
+
+        Person person = new Person();
+        person.setId(counter.incrementAndGet());
+        person.setFirstName("Kelwin");
+        person.setLastName("Silva Bastos");
+        person.setAddress("Suzano / São Paulo / Brasil");
+        person.setGender("Male");
+    }
+}
