@@ -35,6 +35,7 @@ blog/bin/
 **/*.iml
 **/.idea
 **/.gradle
+**/*.yml
 
 #Other Files
 *.ini
