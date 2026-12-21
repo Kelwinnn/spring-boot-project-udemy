@@ -1,12 +1,11 @@
 package br.com.kelwin.controller;
 
-import br.com.kelwin.PersonService;
+import br.com.kelwin.service.PersonService;
 import br.com.kelwin.model.Person;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 
-import java.awt.*;
 import java.util.List;
 
 @RestController

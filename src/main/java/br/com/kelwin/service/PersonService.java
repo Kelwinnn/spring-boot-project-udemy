@@ -1,8 +1,7 @@
-package br.com.kelwin;
+package br.com.kelwin.service;
 
 import br.com.kelwin.model.Person;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.ArrayList;
 import java.util.List;
