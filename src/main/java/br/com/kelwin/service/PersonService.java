@@ -1,6 +1,9 @@
 package br.com.kelwin.service;
 
+import br.com.kelwin.exception.ResourceNotFoundException;
 import br.com.kelwin.model.Person;
+import br.com.kelwin.repository.PersonRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -12,51 +15,44 @@ import java.util.logging.Logger;
 public class PersonService {
 
     private final AtomicLong counter = new AtomicLong();
+    @Autowired
+    private PersonRepository repository;
     private Logger logger = Logger.getLogger(PersonService.class.getName());
 
-    public Person findById(String id){
+    public Person findById(Long id){
         logger.info("Finding one Person!");
-
-        Person person = new Person();
-        person.setId(counter.incrementAndGet());
-        person.setFirstName("Kelwin");
-        person.setLastName("Silva Bastos");
-        person.setAddress("Suzano / São Paulo / Brasil");
-        person.setGender("Male");
-        return person;
+        return repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("No records found for this Id!"));
     }
 
     public List<Person> findAll(){
         logger.info("Finding one Person!");
-        List<Person> persons = new ArrayList<>();
-        for (int i = 0; i < 8; i++) {
-            Person person = mockPerson(i);
-            persons.add(person);
-        }
-        return persons;
-    }
-
-    private Person mockPerson(int i) {
-        Person person = new Person();
-        person.setId(counter.incrementAndGet());
-        person.setFirstName("FirstName" + i);
-        person.setLastName("LastName" + i);
-        person.setAddress("Suzano / São Paulo / Brasil");
-        person.setGender("Male");
-        return person;
+        return repository.findAll();
     }
 
     public Person create(Person person) {
         logger.info("Creating one Person!");
-        return person;
+        return repository.save(person);
     }
 
     public Person update(Person person) {
         logger.info("Updating one Person!");
-        return person;
+        Person entity = repository.findById(person.getId())
+                .orElseThrow(() -> new ResourceNotFoundException("No records found for this Id!"));
+
+        entity.setId(counter.incrementAndGet());
+        entity.setFirstName(person.getFirstName());
+        entity.setLastName(person.getLastName());
+        entity.setAddress(person.getAddress());
+        entity.setGender(person.getGender());
+        return  repository.save(person);
     }
 
-    public void delete(String id) {
+    public void delete(Long id) {
         logger.info("deleting one Person!");
+        Person entity = repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("No records found for this Id!"));
+        repository.delete(entity);
+
     }
 }
